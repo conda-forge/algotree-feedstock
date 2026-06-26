@@ -30,7 +30,7 @@ tests:
       imports:
         - AlgoTree
       pip_check: true
-      python_version:'
+      python_version:
         - ${{ python_min }}.*
         - "*"
 
