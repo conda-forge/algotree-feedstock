@@ -16,10 +16,6 @@ build:
   number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-  python:
-    entry_points:
-      - algotree=AlgoTree.shell.cli:main
-      - algotree-shell=AlgoTree.shell.shell:main
 
 requirements:
   host:
@@ -28,20 +24,15 @@ requirements:
     - setuptools
   run:
     - python >=${{ python_min }}
-    - prompt_toolkit >=3.0.0
 
 tests:
   - python:
       imports:
         - AlgoTree
       pip_check: true
-      python_version: ${{ python_min }}.*
-  - requirements:
-      run:
-        - python ${{ python_min }}.*
-    script:
-      - algotree --help
-      - algotree-shell --help
+      python_version:'
+        - ${{ python_min }}.*
+        - "*"
 
 about:
   summary: A algorithmic tookit for working with trees in Python
