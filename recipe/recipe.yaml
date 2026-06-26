@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: algotree
-  version: "2.0.2"
+  version: "3.0.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,16 +10,12 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: 1ee6ad9818cef4461ce88a4be7d18dcb9637d48cdb2265381f2da942b737222d
+  sha256: 4a9136ee4a898db8ff718bff3802a2cced571d0d49e6961a11b63909f948116f
 
 build:
   number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-  python:
-    entry_points:
-      - algotree=AlgoTree.shell.cli:main
-      - algotree-shell=AlgoTree.shell.shell:main
 
 requirements:
   host:
@@ -28,20 +24,15 @@ requirements:
     - setuptools
   run:
     - python >=${{ python_min }}
-    - prompt_toolkit >=3.0.0
 
 tests:
   - python:
       imports:
         - AlgoTree
       pip_check: true
-      python_version: ${{ python_min }}.*
-  - requirements:
-      run:
-        - python ${{ python_min }}.*
-    script:
-      - algotree --help
-      - algotree-shell --help
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
   summary: A algorithmic tookit for working with trees in Python
